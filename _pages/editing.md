@@ -4,7 +4,10 @@ permalink: /editing/
 title: "Editing"
 description: "Technical editing for OpenSearch: the OpenSearch Content Style Guide, documentation templates, and developer drafts and blog posts edited for accuracy, structure, and clarity."
 keywords: "technical editing, style guide, documentation templates, content standards, developmental editing, line editing, editing examples, OpenSearch documentation"
-layout: splash
+layout: single
+classes: toc-page
+toc: true
+toc_sticky: true
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
@@ -21,7 +24,7 @@ I created the style system for all OpenSearch content:
 
 ---
 
-## Editorial work
+## Editorial samples
 
 The following examples show text before and after my edits. Removed text is highlighted in red, and added text is highlighted in green.
 
@@ -34,15 +37,6 @@ The draft contained copy-paste errors, including a sum of 2 + 3 = 10 and mismatc
 
 [View all changes on GitHub](https://github.com/opensearch-project/documentation-website/pull/7384/commits/1bc04d10719367d39575220c5c673df89bcdfae6)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
 
-### Restructuring a dense explanation as numbered steps
-_Line edit of an engineer's blog post about in-query fusion for hybrid search_
-
-I split a two-stage process into numbered steps and stated the consequence explicitly:
-
-{% include before_after.html id="cand_fusion_stages" %}
-
-[View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/4293/files/d75f534c4c0c10f58e1b38d34699713182d49bc6..d4b63472c7e79f49a997cdd7697714009660ab1d?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
-
 ### Replacing AI-generated phrasing with plain statements
 _Line edit of a blog post about the OpenSearch Observability Stack_
 
@@ -51,15 +45,6 @@ The draft used patterns common in AI-generated text, such as bold for emphasis, 
 {% include before_after.html id="slop_root_cause" %}
 
 [View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/4168/files/b5966aea1e9b1db4785588196d439a8438d4e990..0d6afa87b318f09c98d25e23e1520c83f6728093?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
-
-### Replacing a vague description with the actual mechanism
-_Line edit of an engineer's blog post about optimized inference processors_
-
-The draft said that the optimization "intelligently leverages previously ingested documents as a cache." I described the actual mechanism, which compares the source fields of the updated and existing documents:
-
-{% include before_after.html id="cand_infer_cache" %}
-
-[View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/3771/files/367ce00ee83fd9abe59de98df485600b302f5415..abbf2fa80599098eb4c20bbe976089c1452a2d27?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
 
 ### Limiting an overstated claim
 _Line edit of an engineer's blog post about disk-based vector search_
@@ -70,20 +55,63 @@ The draft claimed that FP16 quantization loses no accuracy. I limited the claim 
 
 [View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/3616/files/eb80b37325fb5b66a94c23f6b1ef599a08b2ef1b..24b8ff1507ede57c29e33332aea9f113418c9c95?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
 
-### Replacing an inaccurate label with a precise explanation
-_Line edit of an engineer's blog post about anomaly detection_
+---
 
-The draft called an unlabeled anomaly a "misclassification." I explained that the anomaly is valid but unlabeled and connected the example to its graph:
+## Case study: Clarifying an expert blog post about vector search performance
+_Developmental and line edit of an engineer's blog post about AVX-512 optimizations and the Intel SVS engine in the OpenSearch k-NN plugin_
 
-{% include before_after.html id="cand_ad_label" %}
+The draft was accurate, and experts in vector search could follow it. However, it heavily relied on jargon and used different names for the same concept. Many sentences had unclear subjects or references, so readers who were new to the topic would not be able to understand the blog post as written.
 
-[View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/3524/files/47a9139e5652340894512d29a967bf2c5df87c90..046143b4c2a0a82a453cf70eb9c5f6d6c746fd31?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
+[View the side-by-side comparison on GitHub](https://github.com/opensearch-project/project-website/pull/4298/files/ffb699a04a8321b985594c174d070a2186c9b242..7d870a0b289226ce6156d40a774a2f1b7430e8ab?diff=split){:target="_blank" rel="noopener"}<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
 
-### Leading an introduction with the reason the evaluation matters
-_Structural edit of an engineer's blog post about NVIDIA Nemotron embeddings_
+#### Questions a reader would ask
 
-The draft opened with a mention of a previous post. I opened with the reason the evaluation matters and moved the information about the previous post to the following paragraph:
+The following examples show questions that readers would have about the draft:
 
-{% include before_after.html id="nemotron_intro" %}
+- **Unclear subject**: "On modern CPUs it can lose speed in two ways." What loses speed? Is "can" an ability or a risk? The revision names the subject: "two factors can affect the speed of these comparisons."
+- **Unexplained claim**: "…introducing a distinct throughput-versus-recall trade-off." What is the trade-off? The revision states it: "BF16 can offer higher throughput than half-precision floating point (FP16), at some cost in recall."
+- **Different names for the same change**: The draft introduced "first-class SIMD support" and then continued with "Kernel-level tuning is only half of this story." What does "first-class" mean? Is kernel-level tuning the same or part of first-class SIMD support? The revision uses "native SIMD support" and opens each paragraph with the problem that it solves.
+- **Vague reference**: "The asymmetry reflects the architectural shift." The sentence followed a table. What's the asymmetry? The revision says "a more substantial improvement in throughput for FP16 vectors than for SQ vectors."
 
-[View all changes on GitHub](https://github.com/opensearch-project/project-website/pull/4244/files/a3e7c55ca8be2b30374a20e97c473d7b7ebb6312..56c5b3a3f628e43802b9048a472c2519d7f00091?diff=split)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
+#### Structure and flow
+
+I made the following structural changes:
+
+- **Introduction**: The introduction listed two performance problems, but the following paragraphs didn't clearly map to them. The revised introduction names both problems, states that the post describes solutions for both of them, and opens each of the next two paragraphs with the problem that it solves.
+- **Level of detail**: The introduction described the work as "two pull requests," a process detail that readers don't need. The revision describes the two changes instead.
+- **Result order**: The SVS results were discussed before the table appeared. I introduced the table first and moved the discussion to after the table.
+- **Takeaways**: The "Practical takeaways" section mixed recommendations for specific use cases, general advice such as testing each configuration, and future work. The post had no call to action. I split the section into "Choosing a configuration" and "What's next?" The new section ends with a concrete action: review `sandbox/README.md` and then copy the test engine.
+- **Benchmark setup**: Each benchmark now opens with the measurement goal and method, for example, "To measure the effect of native cosine scoring, we ran…" The dataset sizes and the configuration names HNSW-FP16 and SVS LeanVec are introduced before the tables use them.
+
+#### Headings and title
+
+I rewrote the headings and the title:
+
+- **Headings**: The headings are now parallel gerund phrases that name their subject, such as "Adding native SIMD support for cosine similarity" and "Comparing SVS and HNSW performance."
+- **Title**: The title changed from "Faster Kernels and a New Sandbox: AVX-512 Optimizations and Intel SVS in OpenSearch k-NN" to "Faster vector search in OpenSearch: AVX-512 optimizations and the Intel SVS engine."
+
+#### Clarity
+
+I replaced vague wording and fixed unclear sentence structure:
+
+- **Vague references**: Words such as "callers," "paths," "the same cores," "the first half," "this," "which," and "packaged where" are replaced with precise references. For example, "callers" became "the kernel returns," "paths" became "the existing Faiss and NMSLIB JNI code," and "the same cores" became "existing cores."
+- **Dangling modifiers**: I fixed two dangling modifiers: "Measured as throughput divided by…, SVS serves…" and "Adding…" next to "added."
+- **Elliptical comparisons**: Comparisons now state what is compared. For example, "5.4x per GiB" became "5.4x the throughput per GiB of graph memory."
+- **Metaphors**: Phrases such as "Both halves pull on the same thread," "opens the door to," and "treated as an afterthought" became technical statements.
+- **Undefined terms**: Abbreviations such as SIMD, AVX-512, and HNSW are now spelled out on first use.
+
+#### Accuracy
+
+I corrected or clarified the following statements:
+
+- **Recall difference**: "0.76 points" didn't match the decimal recall values next to it, so I changed it to "0.0076."
+- **Ambiguous comparison**: "Than both" was ambiguous, so I changed it to "the lowest variance."
+
+#### Word choice and consistency
+
+I applied the style guide and kept the post consistent with past OpenSearch blog posts:
+
+- **Colloquial phrasing**: I replaced phrasal verbs and phrases such as "go through," "halves," "hop," and "opt-in." 
+- **Vague prepositions**: I replaced "with" with "using," "that," or "compared to."
+- **Terminology**: I kept "packs" because it's an industry term.
+- **Tense**: The benchmarking sections mixed past and present tense. The results discussion is now in present tense, and the setup description is in past tense.

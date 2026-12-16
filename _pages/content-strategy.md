@@ -4,7 +4,10 @@ permalink: /content-strategy/
 title: "Content strategy"
 description: "Content strategy for OpenSearch documentation: information architecture, task-based restructuring, a getting started path, the vector search redesign, and choosing between blog posts and documentation."
 keywords: "content strategy, information architecture, navigation design, getting started, content types, OpenSearch documentation"
-layout: splash
+layout: single
+classes: toc-page
+toc: true
+toc_sticky: true
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
@@ -46,6 +49,8 @@ The original vector-search-related documentation was scattered across unrelated 
 The redesign improved clarity, reduced onboarding time for new users, and made the advanced capabilities of vector search more approachable. It also strengthened SEO by exposing key terms and common entry points.
 
 [Browse vector search documentation](https://docs.opensearch.org/docs/latest/vector-search/)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
+
+## Content planning
 
 ### Example: Choosing between a blog post and documentation
 

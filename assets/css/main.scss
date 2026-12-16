@@ -1017,3 +1017,103 @@ section.page__content p img.align-center {
 .page__hero--overlay .wrapper > * {
   margin-inline-start: 1rem;
 }
+
+/* Pages with an "On this page" sidebar: use the full width of #main instead of
+   leaving an empty left gutter, and keep the table of contents in the right padding. */
+@media (min-width: 64em) {
+  .toc-page .page {
+    width: 100%;
+  }
+}
+
+/* Show only H2 and H3 headings in the "On this page" sidebar. */
+.toc__menu ul ul ul {
+  display: none;
+}
+
+/* "On this page" sidebar: smaller text so the list fits on one screen. */
+.toc-page .toc__menu,
+.toc-page .page__content .toc__menu li {
+  font-size: 0.7rem;
+}
+
+.toc-page .toc__menu {
+  a {
+    padding: 0.2rem 0.6rem;
+  }
+}
+
+.toc-page .toc .nav__title {
+  font-size: 0.65rem;
+}
+
+/* Leave more space between the main content and the sidebar. */
+@media (min-width: 80em) {
+  .toc-page .sidebar__right {
+    width: 340px;
+    margin-inline-end: -390px;
+  }
+}
+
+/* Hide the "On this page" sidebar on small screens, where it would appear above the content. */
+@media (max-width: 63.99em) {
+  .toc-page .sidebar__right {
+    display: none;
+  }
+}
+
+/* Align the top of the "On this page" sidebar with the first heading. */
+@media (min-width: 64em) {
+  .toc-page .sidebar__right {
+    margin-top: 2.2rem;
+  }
+}
+
+/* Indent H3 entries in the "On this page" sidebar so they look nested under H2 entries. */
+.toc-page .toc__menu ul a {
+  padding-inline-start: 1.5rem;
+}
+
+/* "On this page" sidebar colors in dark mode. */
+[data-skin="dark"] .toc {
+  background-color: #1e1e1e;
+  border-color: #3a3f4b;
+  box-shadow: none;
+
+  .nav__title {
+    background-color: #2a3142;
+    color: #e0e0e0;
+  }
+
+  .toc__menu a {
+    color: #b8bec9;
+    border-bottom-color: #3a3f4b;
+
+    &:hover,
+    &.active {
+      background-color: #2a3142;
+      color: #ffffff;
+    }
+  }
+
+  /* Scrollspy marks the current section's list item as active. */
+  .active a {
+    background-color: #2a3142;
+    color: #ffffff;
+  }
+}
+
+/* Pages with an "On this page" sidebar: keep the left edge of the content where it is
+   on other pages, but extend the content to the right so the before and after panels are wider.
+   The sidebar sits in the right padding of the page. */
+@media (min-width: 80em) {
+  .toc-page #main {
+    max-width: 1400px;
+    margin-inline-start: max(0px, calc((100% - 1080px) / 2));
+    margin-inline-end: 0;
+  }
+
+  .toc-page .page {
+    padding-inline-end: 420px;
+  }
+}

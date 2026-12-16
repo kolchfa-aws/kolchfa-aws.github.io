@@ -503,5 +503,165 @@
         "p2"
       ]
     ]
+  },
+  "avx_intro": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "Every vector search query repeats one operation over and over: comparing the query with a stored vector. The faster that comparison runs, the more queries the same hardware can serve. On modern CPUs it can lose speed in two ways. The processor can do the math faster than memory can deliver the vectors, so it waits; and for some distance metrics and data types, the comparison doesn't use the processor's fastest instructions.",
+        "p1"
+      ],
+      [
+        "p",
+        "We tackled the second issue with two pull requests to the plugin's native, memory-optimized scoring engine: the C++ SIMD layer that compares queries against millions of quantized and half-precision vectors. Both are available in OpenSearch 3.9 and later. The first brings first-class SIMD support to cosine similarity. The second expands our Faiss-backed storage options with BFloat16 (BF16) scalar quantization, introducing a distinct throughput-versus-recall trade-off.",
+        "p2"
+      ],
+      [
+        "p",
+        "Kernel-level tuning is only half of this story. Both halves pull on the same thread: getting more queries per second out of the same AVX-512 cores. The first half tightens the kernels we already ship. The second half opens the door to engines designed around compression from the start: the k-NN repository now has a sandbox, an in-tree home for experimental engines that get real CI and real reviews without touching what a default build ships. Its first tenant is Intel SVS (Scalable Vector Search), a single-layer graph engine with compression built in. At matched recall on three 5–10-million-vector datasets, SVS delivered **1.5× to 2.6× the query throughput of Faiss HNSW with FP16 while using 37% to 40% less graph memory**.",
+        "p3"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "Every vector search query repeats one operation many times. The operation compares the query with a stored vector. The faster the comparison runs, the more queries the same hardware can serve. On modern CPUs, two factors can affect the speed of these comparisons. First, for some distance metrics and data types, the comparison doesn't use the processor's fastest instructions. Second, the processor can perform mathematical operations faster than memory can deliver the vectors, which leaves the processor waiting for data. In this blog post, we'll describe the improvements to the OpenSearch k-NN plugin that address both factors.",
+        "p1"
+      ],
+      [
+        "p",
+        "To use the processor's fastest instructions for vector comparisons, we made two changes to the C++ single instruction, multiple data (SIMD) kernels that the k-NN plugin's memory-optimized search uses to compare queries with quantized and half-precision vectors. The first change adds native SIMD support for cosine similarity. The second adds BFloat16 (BF16) scalar quantization to the Faiss engine. BF16 can offer higher throughput than half-precision floating point (FP16), at some cost in recall. Both changes are available in OpenSearch 3.9 and later and increase the number of queries that existing Advanced Vector Extensions 512 (AVX-512) cores can serve.",
+        "p2"
+      ],
+      [
+        "p",
+        "To reduce the time that the processor spends waiting for memory, we added Intel Scalable Vector Search (SVS), a single-layer graph engine that compresses vectors within the index. SVS is the first engine in a new k-NN sandbox for developing experimental engines. Sandbox engines are built and tested using the project's continuous integration (CI) and are subject to code review but are excluded from the default build. At matched recall on three datasets of 5–10 million vectors, SVS delivered **1.5–2.6x the query throughput of a Faiss Hierarchical Navigable Small World (HNSW) index that stores FP16 vectors while using 37%–40% less graph memory**.",
+        "p3"
+      ]
+    ]
+  },
+  "avx_cosine": {
+    "type": "document",
+    "before": [
+      [
+        "h",
+        "Bringing native SIMD execution to cosine similarity",
+        "h"
+      ],
+      [
+        "p",
+        "Cosine similarity is one of the most widely used metrics in vector search, but in the plugin's memory-optimized scoring engine, it had long been treated as an afterthought.",
+        "c1"
+      ],
+      [
+        "p",
+        "If you used scalar-quantized (SQ) vectors, the SIMD scorer ran dot products in vector registers, but the final score adjustment, `(1 + dot) / 2`, had to happen downstream in a separate post-processing step outside the kernel. FP16 was in an even worse spot: cosine bypassed SIMD kernels entirely and dropped straight into Lucene's scalar delegate, leaving 512-bit vector units completely untouched. Neither representation enjoyed a clean, native cosine execution path.",
+        "c2"
+      ]
+    ],
+    "after": [
+      [
+        "h",
+        "Adding native SIMD support for cosine similarity",
+        "h"
+      ],
+      [
+        "p",
+        "Cosine similarity is one of the most widely used metrics in vector search, but the SIMD scorer that memory-optimized search uses didn't compute cosine scores directly for scalar-quantized (SQ) or FP16 vectors.",
+        "c1"
+      ],
+      [
+        "p",
+        "For SQ vectors, the SIMD scorer computed dot products in vector registers, but the final score adjustment, `(1 + dot) / 2`, ran in a separate post-processing step outside the kernel. For FP16 vectors, cosine similarity entirely bypassed the SIMD kernels and ran in Lucene's scalar delegate, leaving 512-bit vector units unused.",
+        "c2"
+      ]
+    ]
+  },
+  "avx_results": {
+    "before": "The asymmetry reflects the architectural shift. FP16 jumped by over 10% in average QPS and nearly 16% in minimum QPS because it graduated from an unaccelerated fallback to a true 512-bit SIMD implementation. In contrast, SQ cosine was already executing its dot product in SIMD; moving a single scalar formula inside the kernel yielded a tidy code cleanup, but only minor throughput movement.",
+    "after": "The results reflect a more substantial improvement in throughput for FP16 vectors than for SQ vectors. For FP16, the average number of queries per second (QPS) increases by 10% and the minimum increases by 16% because cosine similarity scoring for FP16 vectors now runs in a 512-bit SIMD kernel instead of the unaccelerated fallback. For SQ vectors, cosine similarity scoring already computed the dot product in SIMD, so moving the score formula into the kernel simplified the code but only modestly increased throughput."
+  },
+  "avx_headings": {
+    "type": "document",
+    "before": [
+      [
+        "h",
+        "Bringing native SIMD execution to cosine similarity",
+        "k0"
+      ],
+      [
+        "h",
+        "Broadening 16-bit storage with BF16 scalar quantization",
+        "k1"
+      ],
+      [
+        "h",
+        "Opening a sandbox for experimental engines",
+        "k2"
+      ],
+      [
+        "h",
+        "Landing the first tenant: Intel SVS",
+        "k3"
+      ],
+      [
+        "h",
+        "Measuring SVS against HNSW at matched recall",
+        "k4"
+      ],
+      [
+        "h",
+        "Practical takeaways",
+        "k5"
+      ],
+      [
+        "h",
+        "Acknowledgments",
+        "k6"
+      ]
+    ],
+    "after": [
+      [
+        "h",
+        "Adding native SIMD support for cosine similarity",
+        "k0"
+      ],
+      [
+        "h",
+        "Supporting BF16 scalar quantization in Faiss",
+        "k1"
+      ],
+      [
+        "h",
+        "Creating a sandbox for experimental engines",
+        "k2"
+      ],
+      [
+        "h",
+        "Introducing Intel SVS, the first sandbox engine",
+        "k3"
+      ],
+      [
+        "h",
+        "Comparing SVS and HNSW performance",
+        "k4"
+      ],
+      [
+        "h",
+        "Choosing a configuration",
+        "k5"
+      ],
+      [
+        "h",
+        "What's next?",
+        ""
+      ],
+      [
+        "h",
+        "Acknowledgments",
+        "k6"
+      ]
+    ]
   }
 }

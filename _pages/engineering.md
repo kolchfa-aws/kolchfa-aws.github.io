@@ -4,7 +4,10 @@ permalink: /engineering/
 title: "Documentation engineering"
 description: "Documentation engineering for OpenSearch: AI agents and skills for review, testing, and releases; search indexing and site search; and CI workflows for style checks and PR labeling."
 keywords: "documentation engineering, docs-as-code, AI agents, agent skills, AI writing tools, SEO, docs site search, Jekyll, CI, GitHub Actions, Vale, OpenSearch documentation"
-layout: splash
+layout: single
+classes: toc-page
+toc: true
+toc_sticky: true
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"

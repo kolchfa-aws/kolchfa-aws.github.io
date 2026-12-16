@@ -7,7 +7,10 @@ redirect_from:
 title: "Technical writing"
 description: "Technical writing samples: API documentation, SDK guides, tutorials, and code samples for OpenSearch, AWS, and open-source projects."
 keywords: "technical writing portfolio, API documentation, SDK documentation, tutorials, code samples, OpenSearch documentation, technical writer examples"
-layout: splash
+layout: single
+classes: toc-page
+toc: true
+toc_sticky: true
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
