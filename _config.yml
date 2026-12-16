@@ -157,6 +157,7 @@ exclude:
   - Rakefile
   - README
   - tmp
+  - tools
   - /docs # ignore Minimal Mistakes /docs
   - /test # ignore Minimal Mistakes /test
   - _site/
@@ -231,10 +232,12 @@ plugins:
   - jekyll-gist
   - jekyll-include-cache
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
+  - jekyll-redirect-from
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-include-cache

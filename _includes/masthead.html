@@ -4,11 +4,7 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}">
-            <img id="site-logo-img" src="/assets/images/header/writing-icon.png" alt="{{ site.masthead_title | default: site.title }}" title="Home">
-          </a>
-        {% endunless %}
+        <a class="site-home" href="{{ '/' | relative_url }}">Home</a>
         <a class="site-title" href="{{ '/' | relative_url }}">
           {{ site.masthead_title | default: site.title }}
           {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle }}</span>{% endif %}
@@ -39,6 +35,15 @@
           <div class="navicon"></div>
         </button>
         <ul class="hidden-links hidden"></ul>
+        <button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-links">
+          <span class="visually-hidden">{{ site.data.ui-text[site.locale].menu_label | default: "Toggle menu" }}</span>
+          <div class="navicon"></div>
+        </button>
+        <ul id="mobile-links" class="mobile-links" hidden>
+          {%- for link in site.data.navigation.main -%}
+            <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
       </nav>
     </div>
   </div>

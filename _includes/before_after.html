@@ -1,0 +1,11 @@
+{% assign edit = site.data.before_after[include.id] %}
+<div class="before-after">
+  <div class="before-after__panel">
+    <div class="before-after__label">Before</div>
+    <div class="before-after__text">{{ edit.before_html }}</div>
+  </div>
+  <div class="before-after__panel">
+    <div class="before-after__label">After</div>
+    <div class="before-after__text">{{ edit.after_html }}</div>
+  </div>
+</div>

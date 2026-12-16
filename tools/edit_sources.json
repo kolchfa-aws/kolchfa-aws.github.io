@@ -1,0 +1,507 @@
+{
+  "nemotron_intro": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "In our previous blog post, Evaluating agentic search in OpenSearch, we showed that with proper rewrites, reformulated queries deliver large relevance gains on reasoning-intensive benchmarks such as BRIGHT.",
+        "recap"
+      ],
+      [
+        "p",
+        "In this post, we look at the retriever underneath the agent. We evaluate the state-of-the-art NVIDIA Nemotron-3.5-Embed-1B, a 1.55B-parameter multilingual embedding model that produces 2,048-dimensional vectors, as the embedding model for OpenSearch neural and hybrid search, and compare it against a widely used open baseline. As in the previous post, our primary focus is search relevance. Because agentic search trades extra searches and LLM calls for better results, we also measure two costs that matter in production: the number of search steps (hops) the agent takes and end-to-end latency per query.",
+        "main"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "Choosing a strong embedding model can benefit agentic search by increasing the number of relevant documents that each search returns and reducing the number of searches that the agent issues. In this post, we evaluate NVIDIA Nemotron-3.5-Embed-1B as the embedding model for OpenSearch neural and hybrid search. We compared the Nemotron model with the widely used bge-m3 model, focusing primarily on search relevance. Because agentic search trades additional searches and large language model (LLM) calls for better results, we also measured two production costs: the number of search steps (hops) that the agent takes and end-to-end latency per query.",
+        "main"
+      ],
+      [
+        "p",
+        "Our evaluation used the BRIGHT benchmark, which tests retrieval for reasoning-intensive queries. In our previous blog post, we showed that query reformulation can produce substantial relevance gains on the BRIGHT benchmark. In this post, we examine how the choice of the embedding model affects retrieval both before and within an agentic search workflow.",
+        "recap"
+      ]
+    ]
+  },
+  "nemotron": {
+    "before": "In detail, first, the gain is largest where retrieval requires understanding the question. Nemotron more than doubles bge-m3's score on biology (+119%) and earth science (+105%), and improves psychology (+42%), economics (+34%), and LeetCode (+26%). On StackOverflow, the two models are essentially tied (+3% for neural search), and bge-m3 is slightly ahead for hybrid search (0.138 vs. 0.135). We argue that StackOverflow posts are long and rich in exact technical terms, so keyword overlap already carries much of the relevance signal.",
+    "after": "The improvement is largest on datasets in which relevant documents share few terms with the question. Nemotron more than doubles the bge-m3 score on biology (+119 percent) and earth science (+105 percent) and improves psychology (+42 percent), economics (+34 percent), and LeetCode (+26 percent). On Stack Overflow, the two models score within 3 percent of each other for neural search, and bge-m3 is slightly ahead for hybrid search (0.138 compared with 0.135). These results suggest that keyword overlap already provides much of the relevance signal for Stack Overflow, whose posts are long and contain many exact technical terms."
+  },
+  "ppl_lookup": {
+    "before": "Think of it as a left join tuned for enrichment: every row from your search is kept, and matched fields from the lookup index are added or overwritten. If there is no match, the added fields are `null`. Compared with the `join` command, `lookup` is simpler and better suited for attaching a static reference dataset (region names, user departments, product categories) to streaming data.",
+    "after": "The `lookup` command functions like a left join: every row in the search results is kept, and matched fields from the lookup index are added or overwritten. If a row has no match, `replace` sets the copied fields to `null`, and `append` keeps any existing values. Compared with the `join` command, `lookup` is simpler and better suited for adding static reference data, such as region names, user departments, or product categories, to search results."
+  },
+  "connector_steps": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "The `ConnectorTool` runs `execute` action in a connector.",
+        "intro"
+      ],
+      [
+        "h",
+        "Step 1: Register a connector with execute action",
+        "h1"
+      ],
+      [
+        "p",
+        "`ConnectorTool` can only run `execute` action in a connector. So you need to create a connector with `execute` action. It's very similar to the `predict` action in connector. For example, create a connector to execute an AWS Lambda function with Function URL. The Lambda function accepts two integer numbers and returns the sum.",
+        "s1"
+      ],
+      [
+        "code",
+        "Create connector request",
+        ""
+      ],
+      [
+        "p",
+        "OpenSearch responds with an agent ID:",
+        "s1resp"
+      ],
+      [
+        "code",
+        "Response",
+        "c1resp",
+        "\"connector_id\": \"Zz1XEJABXWrLmr4mewEF\""
+      ],
+      [
+        "h",
+        "Step 2: Register a flow agent that will run the ConnectorTool",
+        "h2"
+      ],
+      [
+        "p",
+        "A flow agent runs a sequence of tools in order and returns the last tool's output. To create a flow agent, send the following register agent request:",
+        "flow"
+      ],
+      [
+        "p",
+        "Suppose the Lambda function will return such response",
+        "lambda"
+      ],
+      [
+        "code",
+        "Lambda function response",
+        "lambda_code",
+        "\"result\": 10"
+      ],
+      [
+        "p",
+        "Connector tool will return of of `response` field. In this example the model raw response doesn't have `response` field, so need to set `response_filter` to retrieve the result `10` with json path `$.result`, the filtered result will be put into `response` field.",
+        "filter"
+      ],
+      [
+        "code",
+        "Register agent request",
+        "reg_code",
+        "\"connector_id\": \"YOUR CONNECTOR ID\""
+      ],
+      [
+        "p",
+        "For parameter descriptions, see Register parameters.",
+        "params"
+      ],
+      [
+        "p",
+        "OpenSearch responds with an agent ID:",
+        "s2resp"
+      ],
+      [
+        "code",
+        "Response",
+        "a_resp",
+        "\"agent_id\": \"az1XEJABXWrLmr4miAFj\""
+      ],
+      [
+        "h",
+        "Step 3: Run the agent",
+        "h3"
+      ],
+      [
+        "p",
+        "Then, run the agent by sending the following request:",
+        "run"
+      ],
+      [
+        "code",
+        "Run agent request",
+        "run_code",
+        "POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute"
+      ],
+      [
+        "p",
+        "OpenSearch returns the index information:",
+        "s3resp"
+      ],
+      [
+        "code",
+        "Response",
+        "run_resp",
+        "\"result\": 5"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "The `ConnectorTool` sends requests to an external service using the service's REST API. For example, you can use a `ConnectorTool` to call an AWS Lambda function.",
+        "intro"
+      ],
+      [
+        "h",
+        "Step 1: Create a connector containing an `execute` action",
+        "h1"
+      ],
+      [
+        "p",
+        "To use the `ConnectorTool`, you must create a connector containing an `execute` action. In this example, you'll create a connector for a Lambda function that accepts two integers and returns their sum. Provide the function URL in the `url` field. For more information, see Lambda function URLs. The `request_body` defines a template for the request sent to the function and contains the `${parameters.number1}` and `${parameters.number2}` placeholders:",
+        "s1"
+      ],
+      [
+        "code",
+        "Create connector request",
+        ""
+      ],
+      [
+        "p",
+        "OpenSearch returns a connector ID:",
+        "s1resp"
+      ],
+      [
+        "code",
+        "Response",
+        "c1resp",
+        "\"connector_id\": \"Zz1XEJABXWrLmr4mewEF\""
+      ],
+      [
+        "h",
+        "Step 2: Register a flow agent that runs the `ConnectorTool`",
+        "h2"
+      ],
+      [
+        "p",
+        "In this example, the Lambda function adds the two input numbers and returns their sum in the `result` field:",
+        "lambda"
+      ],
+      [
+        "code",
+        "Lambda function response",
+        "lambda_code",
+        "\"result\": 5"
+      ],
+      [
+        "p",
+        "By default, the `ConnectorTool` expects the Lambda function to return a field named `response`. To retrieve the result from the `result` field instead, specify the JSON path to the field (`$.result`) in the `response_filter` parameter. The `ConnectorTool` uses this path to extract the result.",
+        "filter"
+      ],
+      [
+        "p",
+        "To run the `ConnectorTool`, create a flow agent. A flow agent runs a sequence of tools in order and returns the last tool's output. To create a flow agent, send the following register agent request. Provide the connector ID returned in the previous step and a `response_filter`:",
+        "flow"
+      ],
+      [
+        "code",
+        "Register agent request",
+        "reg_code",
+        "\"connector_id\": \"Zz1XEJABXWrLmr4mewEF\""
+      ],
+      [
+        "p",
+        "For parameter descriptions, see Register parameters.",
+        "params"
+      ],
+      [
+        "p",
+        "OpenSearch returns an agent ID:",
+        "s2resp"
+      ],
+      [
+        "code",
+        "Response",
+        "a_resp",
+        "\"agent_id\": \"az1XEJABXWrLmr4miAFj\""
+      ],
+      [
+        "h",
+        "Step 3: Run the agent",
+        "h3"
+      ],
+      [
+        "p",
+        "Run the agent by sending the following request. OpenSearch replaces the `${parameters.number1}` and `${parameters.number2}` placeholders with the `number1` and `number2` values in the request:",
+        "run"
+      ],
+      [
+        "code",
+        "Run agent request",
+        "run_code",
+        "POST /_plugins/_ml/agents/az1XEJABXWrLmr4miAFj/_execute"
+      ],
+      [
+        "p",
+        "In the response, the `result` field contains the value returned by the Lambda function:",
+        "s3resp"
+      ],
+      [
+        "code",
+        "Response",
+        "run_resp",
+        "\"result\": 5"
+      ]
+    ]
+  },
+  "ppl_fields": {
+    "type": "document",
+    "before": [
+      [
+        "h",
+        "Match fields: `lookupField AS sourceField`",
+        "h1"
+      ],
+      [
+        "p",
+        "The match fields tell `lookup` how to pair a row in your results with a row in the lookup index. The name on the left of `AS` is a field in the lookup index. The name on the right is the field in the search results.",
+        "m1"
+      ],
+      [
+        "p",
+        "So `lookup work_information uid AS id` reads as: \"Match each result row where my `id` equals `work_information`'s `uid`.\" The lookup field comes first because you are describing the lookup index (`uid`) and then saying which of your own fields it lines up with (`id`). If both indexes already use the same field name, you can drop the `AS` entirely: `lookup work_information id` matches `id` to `id`.",
+        "m2"
+      ],
+      [
+        "p",
+        "You can match on several fields at once with a comma-separated list; a row matches only when all of them are equal. Fields without `AS` match by the same name; you can mix remapped and same-name fields:",
+        "m3"
+      ],
+      [
+        "code",
+        "Examples with inline comments",
+        ""
+      ],
+      [
+        "h",
+        "Copy fields: `inputField AS outputField`",
+        "h2"
+      ],
+      [
+        "p",
+        "After the match fields, you optionally list which fields to copy from the lookup index onto your results, and optionally rename them. This follows the same left-to-right pattern as match fields: The name on the left of `AS` is a field in the LOOKUP index (the source of the value). The name on the right is the field name it has in the results. So `replace department AS dept` reads as \"copy `work_information.department` onto my results under the name `dept`.\"",
+        "c1"
+      ],
+      [
+        "p",
+        "If you list no copy fields at all, `lookup` copies all fields from the lookup index except the ones used for matching.",
+        "c2"
+      ]
+    ],
+    "after": [
+      [
+        "h",
+        "Matching rows by field",
+        "h1"
+      ],
+      [
+        "p",
+        "The `<lookupMappingField>` and `<sourceMappingField>` parameters use the format `<lookupMappingField> AS <sourceMappingField>`. The field to the left of `AS` is in the lookup index, and the field to the right of `AS` is in the search results.",
+        "m1"
+      ],
+      [
+        "p",
+        "For example, `lookup work_information uid AS id` matches each row in the search results whose `id` equals the `uid` of a row in `work_information`. If both indexes use the same field name, omit `AS`. For example, `lookup work_information id` matches `id` in the search results to `id` in the lookup index.",
+        "m2"
+      ],
+      [
+        "p",
+        "To match on multiple fields, specify them as a comma-separated list. A row matches only when all of the fields are equal. You can combine renamed and same-name fields in one list. For example, `lookup work_information uid AS id, name` matches when `uid` equals `id` and the `name` values are equal.",
+        "m3"
+      ],
+      [
+        "h",
+        "Selecting fields to copy",
+        "h2"
+      ],
+      [
+        "p",
+        "In the command, specify the `<inputField>` and `<outputField>` parameters after the match fields, using the format `<inputField> AS <outputField>`. The field to the left of `AS` is in the lookup index and supplies the value. The field to the right of `AS` is the name of the field in the search results. For example, `replace department AS dept` copies `department` from the lookup index into a field named `dept` in the search results.",
+        "c1"
+      ],
+      [
+        "p",
+        "If you omit `AS`, the field keeps its name from the lookup index. If you omit `<inputField>`, `lookup` copies all fields from the lookup index except the match fields.",
+        "c2"
+      ]
+    ]
+  },
+  "cand_pagination_dupes": {
+    "before": "In the following diagram, docId 0 and 12 are the duplicate results that are part of both match and k-nn subqueries. The hybrid score of duplicate documents are generally higher than the single occurrence documents. Therefore, the duplicate documents will appear higher in the single occurrence documents in the search response and it will break the consistent pagination experience.",
+    "after": "In the following diagram, the documents with the IDs 0 and 12 are duplicate results appearing in both the match and k-NN subqueries. Because duplicate documents typically receive higher hybrid scores than unduplicated documents, they appear higher in the results, disrupting the expected pagination order."
+  },
+  "cand_pagination_depth": {
+    "before": "In the earlier example, to address the ground truth issue user sends `pagination_depth = 5` in the search request. Match query and k-nn query will return up to 5 results from an individual shard to the coordinator node to hybridize the subqueries results. The `from` and `size` parameters will trim the hybrid search response as per the user requirement.",
+    "after": "In our earlier example, setting `pagination_depth = 5` addresses the ground truth issue. Both the match and k-NN queries will return up to 5 results from each shard to the coordinator node so that it can apply hybrid techniques to the subquery results. The `from` and `size` parameters then determine how to trim the hybrid search results, as shown in the following diagram."
+  },
+  "cand_disk_fp16": {
+    "before": "In order to shrink the memory footprint of vector indices, vector quantization techniques are typically employed. From a high level, quantization will compress vectors into smaller representations, while trying to minimize the amount of information lost. For instance, with fp16 quantization, 32-bit floats are represented as 16-bit floats, cutting the memory for the vectors in half. Because many datasets do not require the full 32-bit space, we commonly see that no accuracy is lost!",
+    "after": "To reduce the memory footprint of vector indexes, vector quantization techniques are typically employed. Quantization compresses vectors into smaller representations while trying to minimize information loss. For example, FP16 quantization converts 32-bit floats to 16-bit floats, reducing memory usage by half. Because many datasets do not require the full 32-bit space, we do not commonly see a reduction in accuracy when using this approach."
+  },
+  "cand_disk_tradeoff": {
+    "before": "However, as most of us computer scientists know, there's typically no free lunch, and quantization is no exception. The more information you lose, the worse the approximation of the nearest neighbor search becomes. But, it turns out, with improvements in secondary storage, we can trade some search latency to get accurate nearest neighbor search in a low memory environment!",
+    "after": "However, quantization comes with a trade-off: The more compression that is applied, the greater the potential reduction in search accuracy. Fortunately, with improvements in secondary storage, it's possible to trade some search latency for accurate nearest neighbor search in a low-memory environment."
+  },
+  "cand_ad_metrics": {
+    "before": "With these definitions in mind, let's examine how OpenSearch 2.17 has improved its anomaly detection performance relative to OpenSearch 2.9. The table below shows a decrease in spurious alerts and an increase in real alerts. Initially, 112 anomalies were flagged, of which only 6 were true—indicative of a high false-positive rate. In OpenSearch 2.17, after algorithmic enhancements, only 13 anomalies were flagged, and 7 of them were true. This outcome reflects an increase in precision from 6/112 (5.4%) to 7/13 (53.8%) and an increase in recall from 6/8 (75%) to 7/8 (87.5%).",
+    "after": "OpenSearch 2.9 flagged 112 anomalies, but only 6 were true anomalies, resulting in a high false positive rate. After algorithmic improvements in OpenSearch 2.17, only 13 anomalies were flagged, with 7 being true anomalies. This reflects a significant increase in precision, from 5.4% (6/112) to 53.8% (7/13), and an increase in recall from 75% (6/8) to 87.5% (7/8)."
+  },
+  "cand_ad_label": {
+    "before": "Another type of 'false positive' occurs when detected anomalies appear legitimate, but the labels do not classify them as such. A misclassification appears in the ec2_network_in_257a54 dataset, where the anomaly detected on April 15, around 3:34 deviates from the previously observed pattern of paired spikes. Instead of the usual two consecutive peaks, this event presents only a single spike. Even though it indicates a meaningful departure from the established pattern, it remains unlabeled.",
+    "after": "Another type of false positive occurs when detected anomalies seem valid based on the data but are in fact not labeled as anomalies. For example, in the following graph, the anomaly detected on April 15 at approximately 3:34 for the `ec2_network_in_257a54` dataset deviates from the typical pattern of paired spikes. Instead of the usual two consecutive peaks, this event shows a single spike. While this represents a departure from the established pattern, it is not labeled as an anomaly."
+  },
+  "cand_infer_cache": {
+    "before": "The optimization intelligently leverages previously ingested documents as a cache for embedding comparison. If the embedding fields remain unchanged, the update flow skips inference and directly copies the existing embeddings into the updated document. If changes are found, embeddings are regenerated via ML inference as usual. This approach minimizes redundant inference calls, significantly improving efficiency.",
+    "after": "The optimization adds a caching mechanism that compares the embedding source fields in the updated document against the existing document. If the embedding fields have not changed, the processor directly copies the existing embeddings into the updated document instead of triggering new inference. If the fields differ, the processor proceeds with inference as usual. The following diagram illustrates this workflow."
+  },
+  "cand_infer_intro": {
+    "before": "Inference processors (Text Embedding, Text/Image Embedding, and Sparse Encoding) are defined in ingest pipelines to generate vector embeddings when documents are ingested or updated. Currently, these processors run model inference calls every time a document is ingested or updated, even when embedding fields remain unchanged. This can unnecessarily increase computational overhead and costs for customers.",
+    "after": "Inference processors, such as `text_embedding`, `text_image_embedding`, and `sparse_encoding`, enable the generation of vector embeddings during document ingestion or updates. Today, these processors invoke model inference every time a document is ingested or updated, even if the embedding source fields remain unchanged. This can lead to unnecessary compute usage and increased costs."
+  },
+  "cand_fusion_stages": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "Take that catalog. Classic hybrid search builds one result list per subquery on every shard. A phase-results processor on the coordinating node then normalizes the scores, combines the lists, and sends the ranking to the fetch phase. Because the fused score does not exist during the main query, the hybrid query must be at the root. Its scoring configuration lives in a pipeline, and rescore operates on each subquery before normalization.",
+        "main"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "Classic hybrid search works in two stages:",
+        ""
+      ],
+      [
+        "p",
+        "1. Each shard builds a result list for every subquery.",
+        ""
+      ],
+      [
+        "p",
+        "2. A phase-results processor on the coordinating node normalizes the scores, combines the result lists, and passes the ranked results to the fetch phase.",
+        ""
+      ],
+      [
+        "p",
+        "Because the combined score isn't available during the main query phase, other queries can't operate on it. This is why the hybrid query must be at the root of the query tree. Its scoring configuration is stored in a search pipeline, and any rescore operation runs on individual subqueries before normalization.",
+        "main"
+      ]
+    ]
+  },
+  "cand_fusion_pages": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "Expect pages to differ.",
+        "lead"
+      ],
+      [
+        "p",
+        "With `min_max`, each query's top 10 overlapped classic's on 66–90% of positions at the default window and 97–99% at matched depth.",
+        "bench"
+      ],
+      [
+        "p",
+        "Pages end with the ranked documents: a page past them is short or empty with HTTP 200, whereas classic returns HTTP 400 beyond its `pagination_depth`.",
+        "pages"
+      ],
+      [
+        "p",
+        "`hits.total` also differs: in-query fusion counts the union matched by the subqueries, up to the requested threshold and within an enclosing filter, while classic can return a lower total when a shard's candidate queue fills.",
+        "hits"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "Fusion mode can return different rankings, pages, and total hit counts than classic hybrid search for the same query.",
+        "lead"
+      ],
+      [
+        "p",
+        "In the benchmarks described in Benchmarking fusion mode against classic hybrid search, the average top-10 overlap with classic hybrid search using `min_max` normalization was 66–90 percent at the default window size, depending on the dataset. At matched candidate depth (a window of 1,023), the average overlap increased to 97–99 percent.",
+        "bench"
+      ],
+      [
+        "p",
+        "Pagination behavior also differs. Fusion mode returns ranked documents up to the end of the fused candidate window. A request for a page beyond that window returns a partial or empty page with HTTP status 200. Classic hybrid search instead returns HTTP status 400 when `from` is greater than the total number of combined results across all shards.",
+        "pages"
+      ],
+      [
+        "p",
+        "The value of `hits.total` can differ as well. Fusion mode counts the union of documents matched by the subqueries, subject to the requested threshold and any enclosing filter. Classic hybrid search can return a lower total when a shard's candidate queue fills.",
+        "hits"
+      ]
+    ]
+  },
+  "cand_fusion_nest": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "Each hybrid query has its own normalization, combination, and weights.",
+        "own"
+      ],
+      [
+        "p",
+        "A fused hybrid query can also be a direct subquery of another fused hybrid query, enabling fusion at more than one level. Keep score scales comparable when combining separately fused values: a reciprocal rank fusion (RRF) score is much smaller than a `min_max` arithmetic-mean score.",
+        "nest"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "Each hybrid query has its own normalization, combination technique, and weights.",
+        "own"
+      ],
+      [
+        "p",
+        "You can also nest a hybrid query in fusion mode inside another one, allowing fusion at multiple levels. When you merge scores from separate hybrid queries, make sure their scales are comparable. For example, a reciprocal rank fusion (RRF) score is much smaller than a `min_max` arithmetic mean score.",
+        "nest"
+      ]
+    ]
+  },
+  "slop_root_cause": {
+    "before": "**Root cause:** the **ad** service is failing its `GetAds` gRPC calls with `UNAVAILABLE` (here, by our own `adFailure` flag), and the storefront propagates that up as customer-facing errors. We found it without guessing: we **started with the metrics** on the Services page, followed the **traces** in Explore Traces down to the exact error span, and **correlated to the log line** in Explore Logs that names the failure. Metrics to traces to logs, end to end, in one platform.",
+    "after": "You've now identified the root cause: the **ad** service is returning a gRPC `UNAVAILABLE` error on `GetAds` calls, and the storefront propagates these errors as customer-facing failures. You followed a complete metrics-to-traces-to-logs path: you identified the failing service on the **Services** page, isolated the exact error span in **Explore Traces**, and confirmed the failure in the service's own output using **Explore Logs**."
+  },
+  "fusion_tradeoff": {
+    "type": "document",
+    "before": [
+      [
+        "p",
+        "This is the one trade-off the mode introduces. Classic hybrid search pools each shard's own top list, so its candidate pool grows with the shard count; in-query fusion keeps a single global top `window_size` instead. On a multi-shard index the default is therefore shallower than classic's pool, and whether that shallower pool costs relevance depends on how many relevant documents a query has.",
+        "p1"
+      ],
+      [
+        "p",
+        "Which value to choose depends on how deeply your corpus is judged. A query with one or two relevant documents is unaffected by the default window; one with hundreds, where classic recalls only a fraction, is where a shallow window costs the most. Recall@100 is a cheap proxy. The benchmarks below measure what each window buys; see Choosing the fusion window for the per-window numbers.",
+        "p2"
+      ]
+    ],
+    "after": [
+      [
+        "p",
+        "For each subquery, classic hybrid search collects the top results from each shard, so the number of candidates increases with the number of shards. In contrast, fusion mode collects a single list of up to `window_size` top results from all shards in the index. On a multi-shard index, fusion mode can collect fewer candidates than classic hybrid search, which can reduce relevance. To collect more candidates, increase `window_size`.",
+        "p1"
+      ],
+      [
+        "p",
+        "The effect of a smaller window on relevance depends on the number of relevant documents your queries have. A query containing one or two relevant documents is unaffected by the default window. A small window reduces relevance the most for a query with hundreds of relevant documents, of which the top 100 results contain only a fraction. Recall@100 measures that fraction. Before you choose a value, compare relevance for your own queries at the default window of 100 and at a larger window, such as 400. The benchmarks later in this post measure relevance at different window sizes.",
+        "p2"
+      ]
+    ]
+  }
+}

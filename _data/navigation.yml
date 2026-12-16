@@ -1,9 +1,11 @@
 main:
-  - title: About
-    url: /about/
-  - title: Portfolio
-    url: /portfolio/
-  - title: Case studies
-    url: /case-studies/
+  - title: Writing
+    url: /writing/
+  - title: Editing
+    url: /editing/
+  - title: Content strategy
+    url: /content-strategy/
+  - title: Docs engineering
+    url: /engineering/
   - title: Contact
     url: /contact/

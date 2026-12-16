@@ -21,6 +21,9 @@ $periwinkle: #6B80E0;
   --panel-background-l: #eef1fc;
   --panel-background-r: #CBDFF0;
   --header-background: #e7ebf1;
+  --code-bg: rgba(20, 30, 80, 0.09);
+  --code-border: rgba(20, 30, 80, 0.2);
+  --panel-label-bg: #e7ebf1;
 }
 
 [data-skin="dark"] {
@@ -32,6 +35,19 @@ $periwinkle: #6B80E0;
   --panel-background-l: #1e2a40;
   --panel-background-r: #3c4a63;
   --header-background: #e7ebf1;
+  --code-bg: rgba(0, 0, 0, 0.6);
+  --code-border: rgba(255, 255, 255, 0.2);
+  --panel-label-bg: #2a3142;
+}
+
+/* Inline code: theme-aware background, visible on light and dark skins */
+:not(pre) > code,
+.page__content :not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 3px;
+  color: var(--text-color);
+  padding: 0.05em 0.3em;
 }
 
 #main {
@@ -298,6 +314,12 @@ font-family: "Inter", sans-serif;
   width: 60px;
   height: 60px;
   margin-right: 0.5rem;
+}
+
+/* The theme adds a box-shadow to linked images on hover. A box-shadow follows
+   the image's rectangle, which outlines the icons' transparent folded corner. */
+.page__content a.linked-card:not(.btn):hover img.linked-card-icon {
+  box-shadow: none;
 }
 
 .linked-card-title {
@@ -663,23 +685,23 @@ body {
   }
 
   h2 {
-    font-size: 2rem;
-  }
-
-  h3 {
     font-size: 1.5rem;
   }
 
-  h4 {
+  h3 {
     font-size: 1.25rem;
   }
 
-  h5 {
+  h4 {
     font-size: 1rem;
   }
 
+  h5 {
+    font-size: 0.8rem;
+  }
+
   h6 {
-    font-size: 0.875rem;
+    font-size: 0.675rem;
   }
 }
 
@@ -762,4 +784,236 @@ section.page__content p img.align-center {
 
 .form-text {
   color: black;
+}
+.before-after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.before-after__panel {
+  flex: 1 1 45%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.before-after__label {
+  background: var(--panel-label-bg);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.875rem;
+  font-weight: bold;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.before-after__text {
+  font-size: 0.8em;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+/* The theme sizes paragraphs and list items in rem, which ignores the panel's size. */
+.page__content .before-after__text p,
+.page__content .before-after__text li {
+  font-size: inherit;
+}
+
+.before-after__text ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.before-after__text ul ul {
+  margin-top: 0.25rem;
+}
+
+.before-after__text li {
+  margin-bottom: 0.25rem;
+}
+
+.before-after__text .ba-heading {
+  font-weight: bold;
+  margin: 1rem 0 0.5rem;
+}
+
+.before-after__text .ba-heading:first-child {
+  margin-top: 0;
+}
+
+.before-after__text .ba-para {
+  margin: 0 0 0.75rem;
+}
+
+.ba-code {
+  border: 1px dashed var(--card-border);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8em;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.ba-code__label {
+  opacity: 0.7;
+}
+
+.ba-code__label::before {
+  content: "{ } ";
+}
+
+.ba-code__line {
+  display: block;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.ba-del,
+.ba-ins {
+  border-bottom: none;
+  border-radius: 3px;
+  padding: 0.1em 0.15em;
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ba-del {
+  background-color: rgba(230, 70, 70, 0.22);
+}
+
+.ba-ins {
+  background-color: rgba(40, 170, 90, 0.25);
+}
+
+@media (max-width: 768px) {
+  .before-after__panel {
+    flex: 1 1 100%;
+  }
+}
+
+/* Home page cards: stretch the card body so the button sits centered at the bottom.
+   Scoped to the plain three-column cards, not the left, right, or center rows. */
+.feature__item[class="feature__item"] .archive__item,
+.feature__item[class="feature__item"] .archive__item-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.feature__item[class="feature__item"] .archive__item-body > p:last-child {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* Small screens: replace the theme's partial (greedy) menu with one hamburger
+   menu that lists every section. All six items fit at 820px and wider. */
+.mobile-nav__toggle,
+.mobile-links {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .greedy-nav .visible-links,
+  .greedy-nav .greedy-nav__toggle,
+  .greedy-nav .hidden-links {
+    display: none !important;
+  }
+
+  #theme-toggle {
+    margin-inline-start: auto;
+  }
+
+  .mobile-nav__toggle {
+    display: block;
+    align-self: center;
+    height: 2rem;
+    margin-inline-start: 0.75rem;
+    margin-inline-end: 0.5rem;
+    border: 0;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  .mobile-links:not([hidden]) {
+    display: block;
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    z-index: 30;
+    min-width: 12rem;
+    margin: 0.5rem 0 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--bg-color);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .mobile-links li {
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .mobile-links li:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-links a {
+    display: block;
+    padding: 10px 20px;
+    color: $icon-blue;
+    text-decoration: none;
+  }
+
+  .mobile-links a:hover,
+  .mobile-links a:focus {
+    color: $bright-blue;
+    background: var(--header-background);
+  }
+}
+
+/* Text "Home" link in the masthead, styled like the menu items. */
+.greedy-nav .site-home {
+  align-self: center;
+  margin-inline-end: 1rem;
+  color: $icon-blue;
+  font-family: "Inter", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: $bright-blue;
+  }
+}
+
+/* Home page: four section cards in one row on wide screens, two per row on
+   tablets, and one per row on phones (theme default). */
+.feature__item[class="feature__item"]:first-child:nth-last-child(4),
+.feature__item[class="feature__item"]:first-child:nth-last-child(4) ~ .feature__item {
+  @media (min-width: 37.5em) {
+    width: calc(50% - 0.5rem);
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 64em) {
+    width: calc(25% - 0.75rem);
+    margin-bottom: 0;
+  }
+}
+
+/* Home page cards: more space between the card title and its button. */
+.feature__item[class="feature__item"] .archive__item-title {
+  margin-bottom: 1.1rem;
+}
+
+/* Align the header image text with the "Home" link in the masthead. */
+.page__hero--overlay .wrapper > * {
+  margin-inline-start: 1rem;
 }
