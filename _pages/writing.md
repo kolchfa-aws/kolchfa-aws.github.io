@@ -25,7 +25,7 @@ card_row1:
     url: "https://opensearch-project.github.io/opensearch-sdk-java/DESIGN.html"
     icon: /assets/images/portfolio/logos/sdk.png
   - title: "Code samples"
-    excerpt: "**Low-level .NET client**: Explains complex technical concepts through practical code samples."
+    excerpt: "**Low-level .NET client**: Explains complex technical concepts using practical code samples."
     url: "https://docs.opensearch.org/docs/latest/clients/OpenSearch-dot-net/"
     icon: /assets/images/portfolio/logos/code-samples.png
 card_row2:

@@ -52,6 +52,8 @@ The redesign improved clarity, reduced onboarding time for new users, and made t
 
 ## Content planning
 
+The following example shows a content planning decision for a blog draft.
+
 ### Example: Choosing between a blog post and documentation
 
 A 626-line blog draft about Amazon Nova multimodal embeddings had passed peer review, but it was a complete tutorial for a feature that had no documentation. Because readers look for task instructions in the documentation, I requested a documentation PR for the procedure. The procedure became a tested 809-line tutorial, and the blog post became a 105-line overview that links to the tutorial. During the review, I also found eight errors, including an incorrect minimum version and a query that was described as searching all modalities but didn't include audio.

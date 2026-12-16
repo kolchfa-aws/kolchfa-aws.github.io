@@ -64,7 +64,7 @@ The draft was accurate, and experts in vector search could follow it. However, i
 
 [View the side-by-side comparison on GitHub](https://github.com/opensearch-project/project-website/pull/4298/files/ffb699a04a8321b985594c174d070a2186c9b242..7d870a0b289226ce6156d40a774a2f1b7430e8ab?diff=split){:target="_blank" rel="noopener"}<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
 
-#### Questions a reader would ask
+### Questions a reader would ask
 
 The following examples show questions that readers would have about the draft:
 
@@ -73,7 +73,7 @@ The following examples show questions that readers would have about the draft:
 - **Different names for the same change**: The draft introduced "first-class SIMD support" and then continued with "Kernel-level tuning is only half of this story." What does "first-class" mean? Is kernel-level tuning the same or part of first-class SIMD support? The revision uses "native SIMD support" and opens each paragraph with the problem that it solves.
 - **Vague reference**: "The asymmetry reflects the architectural shift." The sentence followed a table. What's the asymmetry? The revision says "a more substantial improvement in throughput for FP16 vectors than for SQ vectors."
 
-#### Structure and flow
+### Structure and flow
 
 I made the following structural changes:
 
@@ -83,31 +83,31 @@ I made the following structural changes:
 - **Takeaways**: The "Practical takeaways" section mixed recommendations for specific use cases, general advice such as testing each configuration, and future work. The post had no call to action. I split the section into "Choosing a configuration" and "What's next?" The new section ends with a concrete action: review `sandbox/README.md` and then copy the test engine.
 - **Benchmark setup**: Each benchmark now opens with the measurement goal and method, for example, "To measure the effect of native cosine scoring, we ran…" The dataset sizes and the configuration names HNSW-FP16 and SVS LeanVec are introduced before the tables use them.
 
-#### Headings and title
+### Headings and title
 
 I rewrote the headings and the title:
 
 - **Headings**: The headings are now parallel gerund phrases that name their subject, such as "Adding native SIMD support for cosine similarity" and "Comparing SVS and HNSW performance."
 - **Title**: The title changed from "Faster Kernels and a New Sandbox: AVX-512 Optimizations and Intel SVS in OpenSearch k-NN" to "Faster vector search in OpenSearch: AVX-512 optimizations and the Intel SVS engine."
 
-#### Clarity
+### Clarity
 
 I replaced vague wording and fixed unclear sentence structure:
 
-- **Vague references**: Words such as "callers," "paths," "the same cores," "the first half," "this," "which," and "packaged where" are replaced with precise references. For example, "callers" became "the kernel returns," "paths" became "the existing Faiss and NMSLIB JNI code," and "the same cores" became "existing cores."
+- **Vague references**: Words such as "callers," "paths," "the same cores," "the first half," "this," "which," and "packaged where" are replaced with precise references. For example, "Callers receive finished scores" became "The kernel returns final scores," "paths" became "the existing Faiss and NMSLIB JNI code," and "the same cores" became "existing cores."
 - **Dangling modifiers**: I fixed two dangling modifiers: "Measured as throughput divided by…, SVS serves…" and "Adding…" next to "added."
 - **Elliptical comparisons**: Comparisons now state what is compared. For example, "5.4x per GiB" became "5.4x the throughput per GiB of graph memory."
 - **Metaphors**: Phrases such as "Both halves pull on the same thread," "opens the door to," and "treated as an afterthought" became technical statements.
 - **Undefined terms**: Abbreviations such as SIMD, AVX-512, and HNSW are now spelled out on first use.
 
-#### Accuracy
+### Accuracy
 
 I corrected or clarified the following statements:
 
 - **Recall difference**: "0.76 points" didn't match the decimal recall values next to it, so I changed it to "0.0076."
 - **Ambiguous comparison**: "Than both" was ambiguous, so I changed it to "the lowest variance."
 
-#### Word choice and consistency
+### Word choice and consistency
 
 I applied the style guide and kept the post consistent with past OpenSearch blog posts:
 

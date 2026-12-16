@@ -1117,3 +1117,16 @@ section.page__content p img.align-center {
     padding-inline-end: 420px;
   }
 }
+
+/* Pages with an "On this page" sidebar have a narrower content column. When three
+   cards don't fit in a row, show two per row without stretching the last card. */
+@media (min-width: 769px) and (max-width: 89.99em) {
+  .toc-page .linked-card-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toc-page .linked-card {
+    min-width: 0;
+  }
+}
