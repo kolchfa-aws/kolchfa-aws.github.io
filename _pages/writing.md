@@ -5,7 +5,7 @@ redirect_from:
   - /portfolio/
   - /case-studies/
 title: "Technical writing"
-description: "Explore my technical writing portfolio featuring API documentation, SDK guides, tutorials, and code samples for OpenSearch, AWS, and open-source projects."
+description: "Technical writing samples: API documentation, SDK guides, tutorials, and code samples for OpenSearch, AWS, and open-source projects."
 keywords: "technical writing portfolio, API documentation, SDK documentation, tutorials, code samples, OpenSearch documentation, technical writer examples"
 layout: splash
 header:
@@ -22,7 +22,7 @@ card_row1:
     url: "https://opensearch-project.github.io/opensearch-sdk-java/DESIGN.html"
     icon: /assets/images/portfolio/logos/sdk.png
   - title: "Code samples"
-    excerpt: "**Low-level .NET client**: Explains complex technical concepts through meticulously designed, practical code samples."
+    excerpt: "**Low-level .NET client**: Explains complex technical concepts through practical code samples."
     url: "https://docs.opensearch.org/docs/latest/clients/OpenSearch-dot-net/"
     icon: /assets/images/portfolio/logos/code-samples.png
 card_row2:
@@ -88,12 +88,12 @@ scroll_images2:
 
 ### Clarifying and enriching technical content
 
-In this example, I refactored the content to improve accuracy, clarity, and usability. The revised version introduces a more user-friendly structure, adds explanations, and provides illustrative, comprehensive examples that help users understand the feature.
+In this example, I refactored the content to improve accuracy, clarity, and usability. The revised version reorganizes the content, adds explanations, and provides examples that show the feature in use.
 
 {% include scrollable_image.html images=page.scroll_images synced_scroll=true %}
 
-### Transforming technical drafts into user-focused documentation
+### Expanding a developer draft into a complete guide
 
-In this example, I created documentation from a developer's draft. The initial draft for model guardrails contained only a minimal API update. I edited the draft for clarity and added an introduction explaining the functionality, prerequisites, complete setup instructions, and explanations. The final version guides users through the entire process, from initial setup to verification, transforming a limited feature description into a complete guide.
+In this example, I created documentation from a developer's draft. The initial draft for model guardrails contained only a minimal API update. I edited the draft for clarity and added an introduction, prerequisites, complete setup instructions, and an explanation of each step. The final version guides users through the entire process, from initial setup to verification.
 
 {% include scrollable_image.html images=page.scroll_images2 synced_scroll=false %}

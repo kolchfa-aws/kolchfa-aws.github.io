@@ -13,9 +13,9 @@ header:
 
 ## Information architecture
 
-I restructured the documentation around user goals in the following projects:
+The following projects organize the documentation based on user goals:
 
-- **Task-based restructuring**: I restructured developer drafts for OpenSearch Dashboards around user tasks:
+- **Task-based restructuring**: I restructured developer drafts for OpenSearch Dashboards based on user tasks:
   - In the Index Management documentation, I merged the separate API and Dashboards pages for nine tasks, such as creating aliases and reindexing data, into one page per task. 
     [View the GitHub PR](https://github.com/opensearch-project/documentation-website/pull/12923/commits/2fb1e79cea610b74d6e931027c83a4d648e3bcab)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i> | [Browse Index Management](https://docs.opensearch.org/latest/im-plugin/)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
   - In the Visualize documentation, I replaced pages grouped by data dimension, such as "Building one-dimensional visualizations," with one page per visualization type. 
@@ -38,7 +38,7 @@ The original vector-search-related documentation was scattered across unrelated 
 - Organized topics in a logical progression from beginner to advanced.
 - Added a [**Getting started**](https://docs.opensearch.org/docs/latest/vector-search/getting-started/index/) section for new users.
 - Included a mix of conceptual guides, step-by-step tutorials, and reference docs.
-- Made task-based content like **Creating a vector index** and **Searching data** easier to access.
+- Made task-based content, such as **Creating a vector index** and **Searching data**, easier to access.
 - Cross-linked related topics and added “Next steps” guidance at the end of each page.
 "
 %}
@@ -46,7 +46,6 @@ The original vector-search-related documentation was scattered across unrelated 
 The redesign improved clarity, reduced onboarding time for new users, and made the advanced capabilities of vector search more approachable. It also strengthened SEO by exposing key terms and common entry points.
 
 [Browse vector search documentation](https://docs.opensearch.org/docs/latest/vector-search/)<i class="fas fa-arrow-up-right-from-square external-link-icon" aria-hidden="true"></i>
-{: .text-center}
 
 ### Example: Choosing between a blog post and documentation
 

@@ -37,7 +37,7 @@ The draft contained copy-paste errors, including a sum of 2 + 3 = 10 and mismatc
 ### Restructuring a dense explanation as numbered steps
 _Line edit of an engineer's blog post about in-query fusion for hybrid search_
 
-I split a two-stage process into numbered steps and stated the consequence more explicitly than it was stated in the draft:
+I split a two-stage process into numbered steps and stated the consequence explicitly:
 
 {% include before_after.html id="cand_fusion_stages" %}
 

@@ -14,7 +14,7 @@ actions:
     url: "/writing/"
 excerpt: "Clear, accurate technical writing and editing by a documentation engineer with a software development background."
 intro: 
-  - excerpt: "I'm a content engineer with more than 10 years of experience in technical writing and a software developer with a master's degree in computer science. Currently, I work as a senior programmer writer at AWS, documenting [OpenSearch](https://opensearch.org/), an open-source search and analytics engine. I test every feature I document and serve as \"patient zero,\" finding unclear workflows, incorrect examples, and product bugs before they affect users. As a technical editor, I write the style rules and make SME drafts clearer without sacrificing technical accuracy. I also build AI workflows to automate repeatable documentation and editorial work."
+  - excerpt: "I'm a content engineer with more than 10 years of experience in technical writing and a software developer with a master's degree in computer science. Currently, I work as a senior programmer writer at AWS, documenting [OpenSearch](https://opensearch.org/), an open-source search and analytics engine. I test every feature I document and serve as \"patient zero,\" finding unclear workflows, incorrect examples, and product bugs before they affect users. As a technical editor, I write the style rules and make drafts by subject matter experts clearer without sacrificing technical accuracy. I also build AI workflows to automate repeatable documentation and editorial work."
 feature_row:
   - image_path: /assets/images/home/card-tops/code-wide.jpg
     alt: "Technical documentation for developers"
@@ -78,7 +78,7 @@ My skills include the following areas:
 
 - **Documentation**: REST APIs, OpenAPI specification, SDKs, tutorials, reference documentation, code samples, UI text, technical blogs, and information architecture
 - **Editorial**: Developmental, structural, line, and copy editing; style guides and documentation templates; contributor review; and blog editing
-- **Programming languages**: Development in Java, JavaScript, Python, C#/.NET, C, C++, and SQL. Code samples in other programming languages.
+- **Programming languages**: Development in Java, JavaScript, Python, C#/.NET, C, C++, and SQL; code samples in other programming languages
 - **Docs-as-code**: Markdown, Jekyll, Liquid, Git, GitHub, GitHub Actions, CI/CD, Vale, and pull request reviews
 - **AI tools**: Agentic workflows and skills for repeatable tasks and quality improvement
 - **Web technologies**: HTML, CSS, JSON, XML, and YAML
